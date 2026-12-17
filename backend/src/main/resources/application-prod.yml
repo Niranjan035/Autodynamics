@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: ${MOTTRIX_DB_URL}
+    username: ${MOTTRIX_DB_USERNAME}
+    password: ${MOTTRIX_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${MOTTRIX_DB_POOL_SIZE:10}
+      minimum-idle: ${MOTTRIX_DB_MIN_IDLE:2}
+      connection-timeout: ${MOTTRIX_DB_CONNECTION_TIMEOUT_MS:10000}
+      validation-timeout: 5000
+      # Fail fast at startup when the managed database is unreachable, so the
+      # platform health check reports a real failure instead of a half-started API.
+      initialization-fail-timeout: 1
+  flyway:
+    enabled: true
+    clean-disabled: true
+    validate-on-migrate: true
+    baseline-on-migrate: false
+    out-of-order: false
+
+server:
+  forward-headers-strategy: framework
+
+mottrix:
+  cors:
+    allowed-origins: ${MOTTRIX_CORS_ALLOWED_ORIGINS}
+
+logging:
+  structured:
+    format:
+      console: ecs

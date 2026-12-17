@@ -1,0 +1,30 @@
+# Build output
+frontend/dist/
+frontend/coverage/
+frontend/.vite/
+backend/target/
+
+# Dependencies
+frontend/node_modules/
+node_modules/
+
+# Local environment and secrets (never commit)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Logs
+*.log
+
+# Editor and OS noise
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Maven wrapper jar is resolved by the wrapper script
+backend/.mvn/wrapper/maven-wrapper.jar

@@ -1,0 +1,8 @@
+logging:
+  level:
+    com.mottrix: DEBUG
+    org.hibernate.SQL: WARN
+
+spring:
+  flyway:
+    clean-disabled: false

@@ -1,0 +1,97 @@
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-line);
+  border-left-width: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+}
+
+.icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--color-info);
+}
+
+.copy {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.title {
+  color: var(--color-text-primary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.body {
+  margin-top: var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+}
+
+.body a {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--color-line-strong);
+  text-underline-offset: 3px;
+}
+
+.body a:hover {
+  text-decoration-color: var(--color-accent);
+}
+
+.action {
+  flex: 0 0 auto;
+  align-self: center;
+}
+
+.info {
+  border-left-color: var(--color-info);
+}
+
+.success {
+  border-left-color: var(--color-success);
+}
+
+.success .icon {
+  color: var(--color-success);
+}
+
+.warning {
+  border-left-color: var(--color-warning);
+}
+
+.warning .icon {
+  color: var(--color-warning);
+}
+
+.danger {
+  border-left-color: var(--color-danger);
+}
+
+.danger .icon {
+  color: var(--color-danger);
+}
+
+@media (max-width: 639px) {
+  .notice {
+    flex-wrap: wrap;
+  }
+
+  .action {
+    width: 100%;
+  }
+
+  .action > * {
+    width: 100%;
+  }
+}

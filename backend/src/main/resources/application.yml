@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: mottrix-api
+  profiles:
+    default: local
+  datasource:
+    url: ${MOTTRIX_DB_URL:jdbc:mysql://localhost:3306/mottrix?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${MOTTRIX_DB_USERNAME:mottrix}
+    password: ${MOTTRIX_DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  # Render (and most PaaS providers) inject PORT; MOTTRIX_PORT keeps local
+  # overrides working. The app must bind to the injected port to receive traffic.
+  port: ${PORT:${MOTTRIX_PORT:8080}}
+  shutdown: graceful
+  error:
+    include-stacktrace: never
+    include-message: never
+
+mottrix:
+  cors:
+    allowed-origins: ${MOTTRIX_CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  limits:
+    max-request-bytes: ${MOTTRIX_MAX_REQUEST_BYTES:2200000}
+    max-snapshot-bytes: ${MOTTRIX_MAX_SNAPSHOT_BYTES:2000000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    root: INFO
+    com.mottrix: INFO

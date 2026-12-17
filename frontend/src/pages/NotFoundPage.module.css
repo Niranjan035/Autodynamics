@@ -1,0 +1,32 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  border-top: 1px solid var(--color-line);
+}
+
+.code {
+  flex: 0 0 auto;
+  padding-right: var(--space-6);
+  color: var(--color-surface-3);
+  font-family: var(--font-mono);
+  font-size: clamp(5rem, 14vw, 10rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  user-select: none;
+}
+
+@media (max-width: 959px) {
+  .code {
+    display: none;
+  }
+}

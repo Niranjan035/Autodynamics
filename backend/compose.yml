@@ -1,0 +1,26 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mottrix-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: mottrix
+      MYSQL_USER: mottrix
+      MYSQL_PASSWORD: ${MOTTRIX_DB_PASSWORD:-mottrix}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-mottrix-root}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --default-time-zone=+00:00
+    ports:
+      - "3306:3306"
+    volumes:
+      - mottrix-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-umottrix", "-p${MOTTRIX_DB_PASSWORD:-mottrix}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mottrix-mysql-data:
