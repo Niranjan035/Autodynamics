@@ -86,8 +86,9 @@ A production-mode build with `VITE_DATA_SOURCE=api` and a sample API URL succeed
 | Setting | Value | Status |
 |---|---|---|
 | Runtime | Docker | **READY** (config) |
-| Root Directory | `backend` | **READY** |
-| Dockerfile | `./Dockerfile` | **READY** (config) |
+| Root Directory | Repository root (no `rootDir` override) | **FIXED** |
+| Dockerfile | `backend/Dockerfile` | **READY** |
+| Docker Context | `backend` | **FIXED** |
 | Build | `./mvnw -B -DskipTests package` inside the image | **READY** (Maven package verified locally) |
 | Start | `java -jar /app/app.jar` | **READY** |
 | Port | Render `PORT` via `${PORT:...}` | **FIXED** |
@@ -202,7 +203,7 @@ Items 1–4 are external account actions. They cannot be completed from this wor
    ```
    Confirm no `.env`, `node_modules`, `dist`, or `target` is tracked.
 2. **Create MySQL:** database `mottrix`, dedicated user, grants from §6 of `docs/deployment.md`. Record host, port, database, user, password, and TLS requirements.
-3. **Create the Render Web Service** from `render.yaml` (Blueprint) or manually (Docker, root `backend`, Dockerfile `./Dockerfile`, health `/actuator/health`). Set the Render environment variables from §7, using the MySQL values. Deploy.
+3. **Create the Render Web Service** from `render.yaml` (Blueprint) or manually (Docker, Root Directory empty, Dockerfile Path `backend/Dockerfile`, Docker Context `backend`, health `/actuator/health`). Set the Render environment variables from §7, using the MySQL values. Deploy.
 4. **Verify Render:** open `https://<render-service>.onrender.com/actuator/health` and confirm `{"status":"UP"}`. Check startup logs for successful Flyway migration and no credential leakage.
 5. **Create the Vercel project:** import the same repository, root `frontend`, framework Vite, build `npm run build`, output `dist`. Set `VITE_DATA_SOURCE=api`, `VITE_API_BASE_URL=https://<render-service>.onrender.com/api/v1`, and optionally `VITE_API_TIMEOUT_MS=15000`. Deploy.
 6. **Close the CORS loop:** set Render `MOTTRIX_CORS_ALLOWED_ORIGINS` to the exact Vercel production origin (for example `https://mottrix.vercel.app`), then redeploy/restart the backend.

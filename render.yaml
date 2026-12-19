@@ -1,14 +1,18 @@
 # Render Blueprint for the MOTTRIX API.
-# Create the managed MySQL instance first (or let Render provide one), then set
-# the secret environment variables in the Render dashboard. See docs/deployment.md.
+# The Docker build context is backend/ (where the Spring Boot project lives).
+# Create the managed MySQL instance first, then set the secret environment
+# variables in the Render dashboard. See docs/deployment.md.
 
 services:
   - type: web
     name: mottrix-api
     runtime: docker
     plan: free
-    rootDir: backend
-    dockerfilePath: ./Dockerfile
+    # Paths are relative to the repository root (the default rootDir).
+    # Keeping the context explicit prevents Docker from looking for src/ at the
+    # repository root.
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
     healthCheckPath: /actuator/health
     autoDeploy: true
     envVars:

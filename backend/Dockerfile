@@ -1,4 +1,6 @@
 # Multi-stage build for Render (or any container host).
+# Build context MUST be backend/ (Render: dockerContext: ./backend), because
+# every COPY path below is relative to the Spring Boot project root.
 # Stage 1 compiles the executable Spring Boot JAR with the pinned Maven Wrapper.
 FROM eclipse-temurin:21-jdk AS build
 

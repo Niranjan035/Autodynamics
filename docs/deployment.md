@@ -107,7 +107,7 @@ Then round-trip a vehicle and a simulation snapshot through the API (see §7).
 
 ### Option A — Render Blueprint (`render.yaml`, recommended)
 
-`render.yaml` in the repository root defines the `mottrix-api` web service using `backend/Dockerfile`.
+`render.yaml` in the repository root defines the `mottrix-api` web service with `dockerfilePath: ./backend/Dockerfile` and `dockerContext: ./backend`. The Docker build context must be `backend/`; otherwise Docker looks for `src/` at the repository root and fails with `"/src": not found`.
 
 1. Push the repository to GitHub.
 2. In Render, choose **New → Blueprint**, select the repository, and apply.
@@ -118,10 +118,13 @@ Then round-trip a vehicle and a simulation snapshot through the API (see §7).
 
 1. **New → Web Service**, connect the GitHub repository.
 2. **Language/Runtime:** Docker.
-3. **Root Directory:** `backend`.
-4. **Dockerfile Path:** `./Dockerfile`.
-5. **Health Check Path:** `/actuator/health`.
-6. Add the environment variables from §6.
+3. **Root Directory:** leave empty (repository root).
+4. **Dockerfile Path:** `backend/Dockerfile`.
+5. **Docker Context:** `backend`.
+6. **Health Check Path:** `/actuator/health`.
+7. Add the environment variables from §6.
+
+> If your Render service instead sets **Root Directory** to `backend`, then use Dockerfile Path `Dockerfile` and Docker Context `.` (both relative to that root). Never leave the context at the repository root while the Dockerfile copies `src/`.
 
 ### Port binding
 
