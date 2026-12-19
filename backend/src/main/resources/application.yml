@@ -4,9 +4,11 @@ spring:
   profiles:
     default: local
   datasource:
-    url: ${MOTTRIX_DB_URL:jdbc:mysql://localhost:3306/mottrix?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true}
-    username: ${MOTTRIX_DB_USERNAME:mottrix}
-    password: ${MOTTRIX_DB_PASSWORD:}
+    # MOTTRIX_DB_* wins when set; otherwise Render-style MYSQL* variables are
+    # assembled into a JDBC URL. Local development falls back to localhost.
+    url: ${MOTTRIX_DB_URL:jdbc:mysql://${MYSQLHOST:localhost}:${MYSQLPORT:3306}/${MYSQLDATABASE:mottrix}?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${MOTTRIX_DB_USERNAME:${MYSQLUSER:mottrix}}
+    password: ${MOTTRIX_DB_PASSWORD:${MYSQLPASSWORD:}}
     hikari:
       maximum-pool-size: 10
       minimum-idle: 2

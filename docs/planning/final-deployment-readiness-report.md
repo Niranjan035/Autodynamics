@@ -109,9 +109,9 @@ The Blueprint is at repository root because Render reads `render.yaml` from the 
 | Engine | MySQL 8.0+ (migrations use `CHECK`, `JSON`, `DATETIME(6)`, `utf8mb4_0900_ai_ci`) | **READY** (design) |
 | App user | Dedicated, non-root | **BLOCKED** (external provider action) |
 | Grants | DML plus `CREATE, ALTER, INDEX, DROP, REFERENCES` for Flyway | **BLOCKED** (external provider action) |
-| `MOTTRIX_DB_URL` | Full JDBC URL with host, port, database, TLS parameters | **BLOCKED** until credentials exist |
-| `MOTTRIX_DB_USERNAME` | `mottrix` (or provider user) | **BLOCKED** |
-| `MOTTRIX_DB_PASSWORD` | Secret, never committed | **BLOCKED** |
+| `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE` | Render-style connection target | **BLOCKED** until credentials exist |
+| `MYSQLUSER`, `MYSQLPASSWORD` | Dedicated app user and secret | **BLOCKED** |
+| `MOTTRIX_DB_URL` (optional) | Full JDBC URL override with TLS parameters | **READY** (supported) |
 | Schema creation | Flyway V1/V2 on startup | **NOT VERIFIED** (never run live) |
 | Connection failure | Fail-fast startup; health endpoint reports DOWN | **READY** (config) |
 
@@ -133,9 +133,12 @@ VITE_API_TIMEOUT_MS=15000
 
 ```text
 SPRING_PROFILES_ACTIVE=prod
-MOTTRIX_DB_URL=jdbc:mysql://<host>:3306/mottrix?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&useSSL=true&requireSSL=true
-MOTTRIX_DB_USERNAME=<app-user>
-MOTTRIX_DB_PASSWORD=<secret>
+MYSQLHOST=<host>
+MYSQLPORT=3306
+MYSQLDATABASE=mottrix
+MYSQLUSER=<app-user>
+MYSQLPASSWORD=<secret>
+# Optional: MOTTRIX_DB_URL overrides the assembled JDBC URL.
 MOTTRIX_CORS_ALLOWED_ORIGINS=https://<vercel-domain>
 MOTTRIX_DB_POOL_SIZE=5
 MOTTRIX_DB_MIN_IDLE=2
@@ -158,7 +161,7 @@ Executed locally on 2026-12-17:
 | Frontend build (local mode) | `npm run build` | **PASS** |
 | Frontend build (API mode) | `VITE_DATA_SOURCE=api VITE_API_BASE_URL=... npm run build` | **PASS** — API URL embedded, no localhost URL |
 | Backend compile | `./mvnw -DskipTests compile` | **PASS** |
-| Backend tests | `./mvnw test` | **PASS** — 15 tests (3 new CORS tests) |
+| Backend tests | `./mvnw test` | **PASS** — 17 tests (3 CORS, 2 database-configuration) |
 | Backend package | `./mvnw -q -DskipTests package` | **PASS** — executable JAR 57,595,473 bytes |
 | `vercel.json` JSON parse | Node `JSON.parse` | **PASS** |
 | `render.yaml` YAML parse | SnakeYAML | **PASS** (syntax only) |

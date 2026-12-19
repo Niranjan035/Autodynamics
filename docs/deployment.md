@@ -81,9 +81,12 @@ With a reachable MySQL instance:
 
 ```powershell
 cd backend
-$env:MOTTRIX_DB_URL="jdbc:mysql://localhost:3306/mottrix?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true"
-$env:MOTTRIX_DB_USERNAME="mottrix"
-$env:MOTTRIX_DB_PASSWORD="<password>"
+$env:MYSQLHOST="localhost"
+$env:MYSQLPORT="3306"
+$env:MYSQLDATABASE="mottrix"
+$env:MYSQLUSER="mottrix"
+$env:MYSQLPASSWORD="<password>"
+# Optional override: $env:MOTTRIX_DB_URL="jdbc:mysql://..."
 $env:SPRING_PROFILES_ACTIVE="prod"
 $env:MOTTRIX_CORS_ALLOWED_ORIGINS="http://localhost:5173"
 .\mvnw.cmd spring-boot:run
@@ -167,9 +170,14 @@ Vite embeds these values at build time. **Redeploy after changing them.**
 | Variable | Required | Example | Notes |
 |---|---|---|---|
 | `SPRING_PROFILES_ACTIVE` | Yes | `prod` | Activates production config. |
-| `MOTTRIX_DB_URL` | Yes | `jdbc:mysql://db-host:3306/mottrix?...` | Full JDBC URL. |
-| `MOTTRIX_DB_USERNAME` | Yes | `mottrix` | Dedicated app user, not root. |
-| `MOTTRIX_DB_PASSWORD` | Yes | `<secret>` | Mark as secret in Render. |
+| `MYSQLHOST` | Yes* | `db-host` | Render-style database host. |
+| `MYSQLPORT` | Yes* | `3306` | Database port. |
+| `MYSQLDATABASE` | Yes* | `mottrix` | Database name. |
+| `MYSQLUSER` | Yes* | `mottrix` | Dedicated app user, not root. |
+| `MYSQLPASSWORD` | Yes* | `<secret>` | Mark as secret in Render. |
+| `MOTTRIX_DB_URL` | Optional override | `jdbc:mysql://db-host:3306/mottrix?...` | Full JDBC URL; wins over `MYSQL*`. |
+| `MOTTRIX_DB_USERNAME` | Optional override | `mottrix` | Wins over `MYSQLUSER`. |
+| `MOTTRIX_DB_PASSWORD` | Optional override | `<secret>` | Wins over `MYSQLPASSWORD`. |
 | `MOTTRIX_CORS_ALLOWED_ORIGINS` | Yes | `https://mottrix.vercel.app` | Comma-separated exact origins. No `*`. |
 | `MOTTRIX_DB_POOL_SIZE` | Optional | `5` | Keep within the database connection limit. |
 | `MOTTRIX_DB_MIN_IDLE` | Optional | `2` | |

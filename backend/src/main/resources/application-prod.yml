@@ -1,8 +1,10 @@
 spring:
   datasource:
-    url: ${MOTTRIX_DB_URL}
-    username: ${MOTTRIX_DB_USERNAME}
-    password: ${MOTTRIX_DB_PASSWORD}
+    # Either MOTTRIX_DB_URL/MOTTRIX_DB_USERNAME/MOTTRIX_DB_PASSWORD or the
+    # Render-style MYSQL* variables must be provided. Missing values fail startup.
+    url: ${MOTTRIX_DB_URL:jdbc:mysql://${MYSQLHOST}:${MYSQLPORT}/${MYSQLDATABASE}?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&useSSL=true}
+    username: ${MOTTRIX_DB_USERNAME:${MYSQLUSER}}
+    password: ${MOTTRIX_DB_PASSWORD:${MYSQLPASSWORD}}
     hikari:
       maximum-pool-size: ${MOTTRIX_DB_POOL_SIZE:10}
       minimum-idle: ${MOTTRIX_DB_MIN_IDLE:2}
